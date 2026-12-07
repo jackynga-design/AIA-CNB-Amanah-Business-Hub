@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aia-cnb-amanah-business-hub.vercel.app/sitemap.xml
+Sitemap: https://jackynga.vercel.app/sitemap.xml
