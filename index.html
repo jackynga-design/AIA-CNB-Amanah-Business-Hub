@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacky NGA | AIA Life Planner, PRS Consultant & Will Writing Advisor, Malaysia</title>
 <meta name="description" content="Jacky NGA, AIA Life Planner (agent code 5870V), PRS Consultant and Legacy Advisor in Peninsular Malaysia. Private Retirement Scheme (PRS), life, medical, critical illness, savings, wealth, personal accident and travel insurance from AIA, plus will writing. Free Family Protection Review. WhatsApp 012 283 9403.">
-<meta name="keywords" content="AIA agent Malaysia, AIA Life Planner, life insurance Malaysia, medical card, critical illness insurance, personal accident, travel insurance, will writing Malaysia, Private Retirement Scheme, PRS consultant, PRS tax relief, AIA PRS, skim persaraan swasta, ejen insurans AIA, insurans hayat, kad perubatan, penulisan wasiat, 保险, 医药卡, 遗嘱">
+<meta name="keywords" content="AIA agent Malaysia, AIA Life Planner, life insurance Malaysia, medical card, critical illness insurance, personal accident, travel insurance, will writing Malaysia, Private Retirement Scheme, PRS consultant, PRS tax relief, AIA PRS, skim persaraan swasta, employee benefits SME, group insurance Malaysia, AIA Corporate, ejen insurans AIA, insurans hayat, kad perubatan, penulisan wasiat, 保险, 医药卡, 遗嘱">
 <meta name="author" content="Jacky NGA">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aia-cnb-amanah-business-hub.vercel.app/">
@@ -178,6 +178,7 @@ a{color:inherit}
     <p class="lead">All products below are from AIA. Every plan is tailored, so the benefits, premiums and terms depend on the plan you choose and your own profile.</p>
     <div class="grp"><h3 class="tag">Life insurance</h3><div class="grid" id="life"></div></div>
     <div class="grp"><h3 class="tag">General insurance</h3><div class="grid" id="gen"></div></div>
+    <div class="grp"><h3 class="tag">For businesses</h3><div class="grid" id="corp"></div></div>
   </div>
 </section>
 
@@ -411,7 +412,7 @@ footer p{max-width:none;margin:0}
 <footer class="band">
   <div class="wrap">
     <p><b>Jacky NGA</b> · AIA Life Planner · PRS Consultant · AIA agent code 5870V · Legacy Advisor (Will Writing) · Mobile / WhatsApp 012 283 9403 · ngakokseng.5870v@aia-premier.com.my · Serving Peninsular Malaysia</p>
-    <p>Life insurance products are underwritten by AIA Bhd. General insurance products (Personal Accident and Travel PA) are underwritten by AIA General Berhad. Information on this page is general and is not a contract of insurance. Benefits, exclusions, premiums and terms are set out in the product disclosure sheet and policy contract; please read them before buying. Will-writing services are provided separately from AIA and are not AIA products.</p>
+    <p>Life insurance products are underwritten by AIA Bhd. General insurance products (Personal Accident and Travel PA) are underwritten by AIA General Berhad. Employee benefits (group) plans are underwritten by AIA Bhd. or AIA General Berhad, depending on the plan. Information on this page is general and is not a contract of insurance. Benefits, exclusions, premiums and terms are set out in the product disclosure sheet and policy contract; please read them before buying. Will-writing services are provided separately from AIA and are not AIA products.</p>
     <p>Private Retirement Schemes (PRS) are not protected by Perbadanan Insurans Deposit Malaysia (PIDM). Investors should not make payment in cash to a PRS consultant or issue a cheque in the name of a PRS consultant. PRS returns are not guaranteed; please read the disclosure document before investing.</p>
     <p>© <span id="yr"></span> Jacky NGA. All rights reserved.</p>
   </div>
@@ -426,7 +427,8 @@ const ic={
  save:'<ellipse cx="24" cy="32" rx="12" ry="4" fill="#e09a00"/><ellipse cx="24" cy="26" rx="12" ry="4" fill="#f2a900"/><ellipse cx="24" cy="20" rx="12" ry="4" fill="#ffc83d"/>',
  wealth:'<path d="M10 36h28" stroke="var(--ink)" stroke-width="2.4"/><rect x="13" y="26" width="5" height="10" fill="#ffc83d"/><rect x="21.5" y="20" width="5" height="16" fill="#f2a900"/><rect x="30" y="13" width="5" height="23" fill="#e09a00"/>',
  pa:'<path d="M24 9l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="#f2a900"/><path d="M19 24l4 4 7-7" stroke="#10211c" stroke-width="3" fill="none" stroke-linecap="round"/>',
- travel:'<path d="M9 27l30-11-4 6-8 3 3 9-3 1-6-8-6 2-2 4-2 1z" fill="#f2a900"/>'
+ travel:'<path d="M9 27l30-11-4 6-8 3 3 9-3 1-6-8-6 2-2 4-2 1z" fill="#f2a900"/>',
+ team:'<circle cx="17" cy="18" r="5" fill="#f2a900"/><circle cx="31" cy="18" r="5" fill="#f2a900"/><path d="M8 34c0-5 4-8 9-8s9 3 9 8zM22 34c0-5 4-8 9-8s9 3 9 8z" fill="#f2a900"/>'
 };
 const svg=k=>`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--green2)"/>${ic[k]}</svg>`;
 const life=[
@@ -443,12 +445,16 @@ const gen=[
 const card=([k,t,d,l])=>`<article class="card">${svg(k)}<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`;
 document.getElementById('life').innerHTML=life.map(card).join('');
 document.getElementById('gen').innerHTML=gen.map(card).join('');
+const corp=[
+ ['team','Employee benefits for SMEs','AIA Corporate group plans that protect your staff, help you attract and keep good people, and show your team you care.',['Group life and personal accident cover','Group medical and hospitalisation','A plan sized to your headcount and budget']]
+];
+document.getElementById('corp').innerHTML=corp.map(card).join('');
 
 const stages=[
  ['Starting work',[['Medical','Top priority'],['Personal accident','Low cost'],['Critical illness','Cheaper when young'],['PRS','Tax relief + habit']],'Your health is your biggest asset. Premiums are lowest when you are young and healthy, so medical and critical illness cover is easier and cheaper to lock in now.'],
  ['Married',[['Life protection','Protect your partner'],['Medical','For both of you'],['Critical illness','Income backup'],['Will writing','Decide who inherits']],'Two lives now depend on each other. A will and life cover make sure a shared home and savings stay with your partner.'],
  ['Young children',[['Life protection','Top priority'],['Will writing','Name a guardian'],['Savings','Education fund'],['Medical','For the kids too']],'Children depend on you for years. Enough life cover to replace your income, plus a will naming a guardian, are the two most important steps.'],
- ['Business owner',[['Life protection','Cover business loans'],['Critical illness','Keep income flowing'],['Will writing','Plan succession'],['PRS','Your own retirement fund']],'Your family\'s wealth is often tied up in the business. Plan who takes over and how debts are paid if something happens to you.'],
+ ['Business owner',[['Life protection','Cover business loans'],['Critical illness','Keep income flowing'],['Employee benefits','Protect your team'],['Will writing','Plan succession']],'Your family\'s wealth is often tied up in the business. Plan who takes over and how debts are paid if something happens to you, and look after your staff with group benefits.'],
  ['Nearing retirement',[['Will writing','Top priority'],['Medical','Keep cover in place'],['PRS','Retirement + tax relief'],['Nomination review','Match your will']],'Now is the time to make your legacy clear: a will, updated nominees and steady medical cover so healthcare costs don\'t eat into your savings.'],
  ['Frequent traveller',[['Travel PA','Every trip'],['Personal accident','All-year cover'],['Medical','Back home too'],['Life protection','For your family']],'Overseas medical bills can be very high. Travel PA for each trip, with personal accident cover all year round, keeps you protected wherever you are.']
 ];
@@ -476,7 +482,7 @@ const faqs=[
 ];
 document.getElementById('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-const topics=['Free Family Protection Review','Life','Medical','Critical illness','Savings','Wealth accumulation','PRS (retirement)','Personal accident','Travel PA','Will writing','Policy review'];
+const topics=['Free Family Protection Review','Life','Medical','Critical illness','Savings','Wealth accumulation','PRS (retirement)','Personal accident','Travel PA','Employee benefits (SME)','Will writing','Policy review'];
 document.getElementById('ints').innerHTML=topics.map((t,i)=>`<label><input type="checkbox" value="${t}" id="tp${i}">${t}</label>`).join('');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let text='';
