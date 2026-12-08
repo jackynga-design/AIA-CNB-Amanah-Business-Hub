@@ -3,7 +3,13 @@
     {
       "source": "/:path((?!google78bc775e5887e3c4\\.html$).*)",
       "has": [{ "type": "host", "value": "aia-cnb-amanah-business-hub.vercel.app" }],
-      "destination": "https://jackynga.vercel.app/:path",
+      "destination": "https://jackynga.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!google78bc775e5887e3c4\\.html$).*)",
+      "has": [{ "type": "host", "value": "jackynga.vercel.app" }],
+      "destination": "https://jackynga.com/:path",
       "permanent": true
     }
   ]
